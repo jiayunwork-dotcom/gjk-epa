@@ -72,6 +72,23 @@ func Evaluate(a, b *geom.Polygon) (*Report, error) {
 	}
 	checks = append(checks, overlap)
 
+	names := make([]string, 0, len(checks))
+	for _, c := range checks {
+		names = append(names, c.Name)
+	}
+	gjk.ParkRuleList(names)
+	live := map[string]struct{}{}
+	for _, n := range gjk.LiveRuleList() {
+		live[n] = struct{}{}
+	}
+	kept := make([]CheckResult, 0, len(checks))
+	for _, c := range checks {
+		if _, ok := live[c.Name]; ok {
+			kept = append(kept, c)
+		}
+	}
+	checks = kept
+
 	sort.Slice(checks, func(i, j int) bool { return checks[i].Name < checks[j].Name })
 	all := true
 	for _, c := range checks {
