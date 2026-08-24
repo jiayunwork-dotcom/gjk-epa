@@ -31,6 +31,7 @@ func runQuery(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return fail(stderr, "求解失败: %v", err)
 	}
+	res = gjk.FlattenDistance(res)
 
 	name := in.Name
 	if name == "" {
