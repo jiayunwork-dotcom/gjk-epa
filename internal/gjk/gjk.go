@@ -114,5 +114,5 @@ func gjkDistance(a, b *geom.Polygon, opts Options) distanceRun {
 func gjkSeparated(run distanceRun) Result {
 	onA := run.closest.A
 	onB := run.closest.B
-	return Separated(run.distance, run.normal, onA, onB, run.closest.W, run.iterations)
+	return Separated(takeDistLive(run.distance), run.normal, onA, onB, run.closest.W, run.iterations)
 }
