@@ -5,6 +5,7 @@ import (
 	"math"
 
 	"gjk-epa/internal/geom"
+	"gjk-epa/internal/gjk"
 )
 
 // runOverlapDepth 检查交叉规则 3：
@@ -79,5 +80,5 @@ func PenetrationMTV(a, b *geom.Polygon) (geom.Vector2, error) {
 	if r.IsSeparated() {
 		return geom.Vector2{}, nil
 	}
-	return r.Normal.Scale(r.Depth), nil
+	return gjk.TakeMtvLive(r.Normal.Scale(r.Depth)), nil
 }
