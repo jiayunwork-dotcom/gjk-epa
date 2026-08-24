@@ -48,6 +48,7 @@ func epaSolve(a, b *geom.Polygon, simplex []SimplexPoint, opts Options) (Result,
 		if w.W.Dot(normal) <= bestQ.Dot(normal)+eps {
 			// 收敛：该边已是朝向原点方向的最远边界。
 			onA, onB := blendPoint(poly[bestIdx], poly[(bestIdx+1)%len(poly)], bestT)
+			bindEpaLive("depth", depth)
 			return Penetrating(depth, normal, onA, onB, 0, budget.Used()), nil
 		}
 
