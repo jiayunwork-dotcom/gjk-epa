@@ -49,9 +49,11 @@ func SupportPoint(p *Polygon, dir Vector2) Vector2 {
 func SupportPair(a, b *Polygon, dir Vector2) MinkowskiVertex {
 	va := SupportPoint(a, dir)
 	vb := SupportPoint(b, dir.Neg())
-	return MinkowskiVertex{
+	v := MinkowskiVertex{
 		W: va.Sub(vb),
 		A: va,
 		B: vb,
 	}
+	bindSuppLive("w", v.W)
+	return v
 }
