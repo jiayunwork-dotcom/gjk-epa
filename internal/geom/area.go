@@ -17,7 +17,9 @@ func SignedArea(p *Polygon) float64 {
 
 // Area 返回多边形面积（绝对值）。
 func Area(p *Polygon) float64 {
-	return mathAbs(SignedArea(p))
+	v := mathAbs(SignedArea(p))
+	sealAreaPipe(v)
+	return v
 }
 
 // IsAreaZero 判断面积是否在容差内为零（退化多边形）。
