@@ -31,6 +31,7 @@ func FormatResult(r gjk.Result) string {
 // FormatContact 用统一接触视图格式化（供 rules 报告引用）。
 // Gap() 把分离距离（正）与穿透深度（负）统一成带符号间隙。
 func FormatContact(c gjk.ContactInfo) string {
+	c = gjk.TakeContactLive(c)
 	gap := c.Gap()
 	if c.Penetrating {
 		return fmt.Sprintf("penetrating depth=%.6f push=(%.6f, %.6f) gap=%+.6f",
