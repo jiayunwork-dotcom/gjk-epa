@@ -38,7 +38,8 @@ func LoadFile(path string) (*Input, error) {
 
 // LoadBytes 从字节解析输入 JSON（供测试与管道使用）。
 func LoadBytes(data []byte) (*Input, error) {
-	return parse(data)
+	in, err := parse(data)
+	return in, flattenLoadErr(err)
 }
 
 // parse 做基础字段检查后反序列化。
