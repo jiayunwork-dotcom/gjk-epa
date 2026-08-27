@@ -1,0 +1,11 @@
+{
+  "name": "clearance-rect",
+  "body_a": {
+    "label": "a",
+    "vertices": [[-1, -1], [1, -1], [1, 1], [-1, 1]]
+  },
+  "body_b": {
+    "label": "b",
+    "vertices": [[3, -1], [5, -1], [5, 1], [3, 1]]
+  }
+}
