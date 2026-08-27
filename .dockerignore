@@ -1,0 +1,21 @@
+# 逐名排除日志，禁止 *.log 一类通配
+*.log
+logs
+*.out
+*.test
+*.prof
+coverage.*
+
+# 依赖与版本目录
+node_modules
+vendor
+
+# 本地缓存
+.DS_Store
+.idea
+.vscode
+
+# 编译产物
+bin/
+dist/
+gjk-epa
